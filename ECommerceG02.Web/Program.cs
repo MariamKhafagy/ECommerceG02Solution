@@ -1,13 +1,20 @@
 
 using ECommerce.Persistence.Contexts;
+using ECommerce.Persistence.Seed;
+using ECommerce.Persistence.UOW;
+using ECommerceG02.Abstruction.IServices;
 using ECommerceG02.Domain.Contracts.Seed;
+using ECommerceG02.Domain.Contracts.UOW;
+using ECommerceG02.Service.MappingProfiles;
+using ECommerceG02.Service.Services;
 using Microsoft.EntityFrameworkCore;
+using System.Threading.Tasks;
 
 namespace ECommerceG02.Web
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -23,14 +30,17 @@ namespace ECommerceG02.Web
             
             });
 
-            builder.Services.AddScoped<IDataSeeding, IDataSeeding>();
+            builder.Services.AddScoped<IDataSeeding, DataSeeding>();
+            builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+            builder.Services.AddScoped<IServiceManager, ServiceManager>();
+            builder.Services.AddAutoMapper(m => m.AddProfile(new ProjectProfile(builder.Configuration)));
 
             var app = builder.Build();
 
             var Scope = app.Services.CreateScope();
             var ObjectSeeding = Scope.ServiceProvider.GetRequiredService<IDataSeeding>();
 
-            ObjectSeeding.DataSeed();
+           await ObjectSeeding.DataSeedAsync();
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
@@ -40,12 +50,14 @@ namespace ECommerceG02.Web
 
             app.UseHttpsRedirection();
 
-            app.UseAuthorization();
+            app.UseStaticFiles();
 
 
             app.MapControllers();
 
             app.Run();
+
+
         }
     }
 }

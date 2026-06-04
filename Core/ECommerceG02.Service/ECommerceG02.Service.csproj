@@ -7,6 +7,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="16.1.1" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="9.0.10" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\ECommerceG02.Abstruction\ECommerceG02.Abstruction.csproj" />
     <ProjectReference Include="..\ECommerceG02.Domain\ECommerceG02.Domain.csproj" />
   </ItemGroup>
