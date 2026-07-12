@@ -2,6 +2,8 @@
 using ECommerceG02.Abstruction.IServices;
 using ECommerceG02.Domain.Contracts.UOW;
 using ECommerceG02.Domain.Models.Products;
+using ECommerceG02.Service.Specifications;
+using ECommerceG02.Shared.Common;
 using ECommerceG02.Shared.Dtos;
 using System;
 using System.Collections.Generic;
@@ -23,9 +25,10 @@ namespace ECommerceG02.Service.Services
             return BrandDto;
         }
 
-        public async Task<IEnumerable<ProductDto>> GetAllProductAsync()
+        public async Task<IEnumerable<ProductDto>> GetAllProductAsync(ProductQueryParams productQueryParams)
         {
-           var Products= await unitOfWork.GetRepository<Product, int>().GetAllAsync();
+            var Spec = new ProductSpecifications(productQueryParams); //WHere null 
+           var Products= await unitOfWork.GetRepository<Product, int>().GetAllWithSpecificationsAsync(Spec);
 
            return mapper.Map<IEnumerable<Product>, IEnumerable<ProductDto>>(Products);
            
@@ -40,7 +43,9 @@ namespace ECommerceG02.Service.Services
 
         public async Task<ProductDto> GetProductByIdAsync(int id)
         {
-           var Product=await unitOfWork.GetRepository<Product,int>().GetByIdAsync(id);
+            var Spec = new ProductSpecifications(id);
+           var Product=await unitOfWork.GetRepository<Product,int>().GetByIdWithSpecificationsAsync(Spec);
+
             return mapper.Map<Product, ProductDto>(Product);
         }
     }

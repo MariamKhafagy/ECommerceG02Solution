@@ -1,4 +1,5 @@
 ﻿using ECommerceG02.Abstruction.IServices;
+using ECommerceG02.Shared.Common;
 using ECommerceG02.Shared.Dtos;
 using Microsoft.AspNetCore.Mvc;
 using System;
@@ -16,9 +17,9 @@ namespace ECommerceG02.Presentation.Controllers
         //GetAllProducts
         //Get BaseUrl/api/Product
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<ProductDto>>> GetAllProducts()
+        public async Task<ActionResult<IEnumerable<ProductDto>>> GetAllProducts([FromQuery]ProductQueryParams productQueryParams)
         {
-            var Products = await serviceManager.ProductServices.GetAllProductAsync();
+            var Products = await serviceManager.ProductServices.GetAllProductAsync(productQueryParams);
 
             return Ok(Products); //statue Code 200
         }

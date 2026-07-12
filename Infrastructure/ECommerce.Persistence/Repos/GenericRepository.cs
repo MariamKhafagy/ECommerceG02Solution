@@ -1,5 +1,6 @@
 ﻿using ECommerce.Persistence.Contexts;
 using ECommerceG02.Domain.Contracts.Repos;
+using ECommerceG02.Domain.Contracts.Specifications;
 using ECommerceG02.Domain.Models;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -24,8 +25,14 @@ namespace ECommerce.Persistence.Repos
 
         public void Delete(TEntity entity) => context.Set<TEntity>().Remove(entity);
 
+        public async Task<IEnumerable<TEntity>> GetAllWithSpecificationsAsync(ISpecifications<TEntity, Tkey> specifications)
+        {
+           return await SpecificationsEvaluator.CreateQuery(context.Set<TEntity>(), specifications).ToListAsync();
+        }
 
-
-
+        public async Task<TEntity> GetByIdWithSpecificationsAsync(ISpecifications<TEntity, Tkey> specifications)
+        {
+            return await SpecificationsEvaluator.CreateQuery(context.Set<TEntity>(), specifications).FirstOrDefaultAsync();
+        }
     }
 }
