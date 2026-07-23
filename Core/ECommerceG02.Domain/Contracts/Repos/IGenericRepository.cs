@@ -19,5 +19,7 @@ namespace ECommerceG02.Domain.Contracts.Repos
         Task<IEnumerable<TEntity>> GetAllWithSpecificationsAsync(ISpecifications<TEntity,Tkey> specifications); //Async
         Task<TEntity> GetByIdWithSpecificationsAsync(ISpecifications<TEntity, Tkey> specifications);//Async
 
+        Task<int> GetCountWithSpecificationsAsync(ISpecifications<TEntity, Tkey> specifications); 
+
     }
 }

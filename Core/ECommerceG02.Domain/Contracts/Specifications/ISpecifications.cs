@@ -19,6 +19,11 @@ namespace ECommerceG02.Domain.Contracts.Specifications
 
         Expression<Func<TEntity,object>> OrderByDesc { get; }
 
+        int Take { get; }
+        int Skip { get; }
+
+        bool IsPaginated { get; set; }
+
 
 
     }

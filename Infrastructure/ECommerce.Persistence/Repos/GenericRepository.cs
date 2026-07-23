@@ -27,12 +27,22 @@ namespace ECommerce.Persistence.Repos
 
         public async Task<IEnumerable<TEntity>> GetAllWithSpecificationsAsync(ISpecifications<TEntity, Tkey> specifications)
         {
-           return await SpecificationsEvaluator.CreateQuery(context.Set<TEntity>(), specifications).ToListAsync();
+            var Query = SpecificationsEvaluator.CreateQuery(context.Set<TEntity>(), specifications);
+
+            return await Query.ToListAsync();
         }
 
         public async Task<TEntity> GetByIdWithSpecificationsAsync(ISpecifications<TEntity, Tkey> specifications)
         {
-            return await SpecificationsEvaluator.CreateQuery(context.Set<TEntity>(), specifications).FirstOrDefaultAsync();
+            var Query = SpecificationsEvaluator.CreateQuery(context.Set<TEntity>(), specifications);
+            return await  Query.FirstOrDefaultAsync();
+        }
+
+        public async Task<int> GetCountWithSpecificationsAsync(ISpecifications<TEntity, Tkey> specifications)
+        {
+            var Query = SpecificationsEvaluator.CreateQuery(context.Set<TEntity>(), specifications);
+
+            return await Query.CountAsync();
         }
     }
 }

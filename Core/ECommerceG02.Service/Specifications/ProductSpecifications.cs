@@ -10,14 +10,14 @@ namespace ECommerceG02.Service.Specifications
 {
     public class ProductSpecifications:BaseSpecifications<Product,int>
     {
-        public ProductSpecifications(ProductQueryParams productQueryParams) : 
-            base(P=>(!productQueryParams.BrandId.HasValue || P.BrandId == productQueryParams.BrandId) && (!productQueryParams.TypeId.HasValue || P.TypeId == productQueryParams.TypeId)
-               && (string.IsNullOrEmpty(productQueryParams.SearchValue) || P.Name.ToLower().Contains(productQueryParams.SearchValue.ToLower())))
+        public ProductSpecifications(ProductQueryParams queryParams) : 
+            base(P=>(!queryParams.BrandId.HasValue || P.BrandId == queryParams.BrandId) && (!queryParams.TypeId.HasValue || P.TypeId == queryParams.TypeId)
+               && (string.IsNullOrEmpty(queryParams.SearchValue) || P.Name.ToLower().Contains(queryParams.SearchValue.ToLower())))
         {
             AddInculde(P => P.Brand);
             AddInculde(P =>P.Type);
 
-            switch (productQueryParams.SortingOptions)
+            switch (queryParams.SortingOptions)
             { 
               case ProductSortingOptions.NameAsc:
                     AddOrderBy(P => P.Name);
@@ -36,6 +36,7 @@ namespace ECommerceG02.Service.Specifications
                 
             }
 
+            ApplyPagination(queryParams.PageIndex, queryParams.PageSize);//Size
         }
 
         public ProductSpecifications(int id ) : base(P=>P.Id==id)

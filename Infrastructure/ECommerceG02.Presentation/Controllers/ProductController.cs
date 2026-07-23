@@ -17,7 +17,7 @@ namespace ECommerceG02.Presentation.Controllers
         //GetAllProducts
         //Get BaseUrl/api/Product
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<ProductDto>>> GetAllProducts([FromQuery]ProductQueryParams productQueryParams)
+        public async Task<ActionResult<PaginationResult<ProductDto>>> GetAllProducts([FromQuery]ProductQueryParams productQueryParams)
         {
             var Products = await serviceManager.ProductServices.GetAllProductAsync(productQueryParams);
 

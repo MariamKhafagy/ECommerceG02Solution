@@ -18,7 +18,7 @@ namespace ECommerce.Persistence
                        where TEntity : BaseEntity<TKey>
         {
             var Query = BaseQuery;
-
+            //BuildQuery
             if (specifications.Cirteria is not null)
             {
                 Query = Query.Where(specifications.Cirteria);
@@ -32,6 +32,11 @@ namespace ECommerce.Persistence
             if (specifications.OrderByDesc is not null)
             { 
               Query=Query.OrderByDescending(specifications.OrderByDesc);
+            }
+
+            if (specifications.IsPaginated)
+            { 
+              Query=Query.Skip(specifications.Skip).Take(specifications.Take);
             }
 
             if (specifications.Includes is not null && specifications.Includes.Any())

@@ -36,11 +36,28 @@ namespace ECommerceG02.Service.Specifications
         #endregion
 
         #region Includes
-        public List<Expression<Func<TEntity, object>>> Includes { get; } = [];
+        public List<Expression<Func<TEntity, object>>> Includes { get; } = [];    
         protected void AddInculde(Expression<Func<TEntity, object>> IncludeExpression)
         {
             Includes.Add(IncludeExpression);
         }
+        #endregion
+
+        #region Pagination
+        public int Take { get; private set; }
+
+        public int Skip { get; private set; }
+
+        public bool IsPaginated { get; set; }
+
+        public void ApplyPagination(int PageIndex, int PageSize)
+        { 
+          IsPaginated=true;
+            Take=PageSize;
+            Skip=(PageIndex - 1) * PageSize;
+        
+        }
+
         #endregion
     }
 }

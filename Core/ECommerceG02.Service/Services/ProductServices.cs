@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using ECommerceG02.Abstruction.IServices;
 using ECommerceG02.Domain.Contracts.UOW;
+using ECommerceG02.Domain.Exceptions;
 using ECommerceG02.Domain.Models.Products;
 using ECommerceG02.Service.Specifications;
 using ECommerceG02.Shared.Common;
@@ -25,12 +26,18 @@ namespace ECommerceG02.Service.Services
             return BrandDto;
         }
 
-        public async Task<IEnumerable<ProductDto>> GetAllProductAsync(ProductQueryParams productQueryParams)
+        public async Task<PaginationResult<ProductDto>> GetAllProductAsync(ProductQueryParams queryParams)
         {
-            var Spec = new ProductSpecifications(productQueryParams); //WHere null 
-           var Products= await unitOfWork.GetRepository<Product, int>().GetAllWithSpecificationsAsync(Spec);
+            var Spec = new ProductSpecifications(queryParams); //WHere null 
+            var Products= await unitOfWork.GetRepository<Product, int>().GetAllWithSpecificationsAsync(Spec);
 
-           return mapper.Map<IEnumerable<Product>, IEnumerable<ProductDto>>(Products);
+            var Data= mapper.Map<IEnumerable<Product>, IEnumerable<ProductDto>>(Products);
+            var Size=Data.Count();
+            //Total Count
+
+            var CountSpec = new CountProductSpecifications(queryParams);
+            var Count = await unitOfWork.GetRepository<Product, int>().GetCountWithSpecificationsAsync(CountSpec);
+            return new PaginationResult<ProductDto>(queryParams.PageIndex, Size, Count, Data);
            
         }
 
@@ -44,7 +51,12 @@ namespace ECommerceG02.Service.Services
         public async Task<ProductDto> GetProductByIdAsync(int id)
         {
             var Spec = new ProductSpecifications(id);
-           var Product=await unitOfWork.GetRepository<Product,int>().GetByIdWithSpecificationsAsync(Spec);
+            var Product=await unitOfWork.GetRepository<Product,int>().GetByIdWithSpecificationsAsync(Spec);
+
+            if (Product is null)
+            {
+                throw new ProductNotFound(id);
+            }
 
             return mapper.Map<Product, ProductDto>(Product);
         }
