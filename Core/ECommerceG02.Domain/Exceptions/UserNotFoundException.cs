@@ -1,0 +1,13 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ECommerceG02.Domain.Exceptions
+{
+    public class UserNotFoundException(string Email):NotFoundException($"User With That Email {Email} is not Found ")
+    {
+
+    }
+}

@@ -1,6 +1,8 @@
 ﻿using ECommerce.Persistence.Contexts;
 using ECommerceG02.Domain.Contracts.Seed;
+using ECommerceG02.Domain.Models.Identity;
 using ECommerceG02.Domain.Models.Products;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -11,14 +13,10 @@ using System.Threading.Tasks;
 
 namespace ECommerce.Persistence.Seed
 {
-    public class DataSeeding : IDataSeeding
+    public class DataSeeding(StoreDbContext context ,UserManager<ApplicationUser> userManager
+         , RoleManager<IdentityRole> roleManager , StoreIdentityDbContext identityDbContext) : IDataSeeding
     {
-        private readonly StoreDbContext context;
-
-        public DataSeeding(StoreDbContext context)   
-        {
-            this.context = context;
-        }
+        
         public async Task DataSeedAsync()
         {
             var PendingMigrations = await context.Database.GetPendingMigrationsAsync();
@@ -59,6 +57,51 @@ namespace ECommerce.Persistence.Seed
             }
 
             context.SaveChanges();
+        }
+
+        public async Task IdentityIntializeAsync()
+        {
+            try 
+            {
+                if (!roleManager.Roles.Any())
+                {
+                    await roleManager.CreateAsync(new IdentityRole("Admin"));
+                    await roleManager.CreateAsync(new IdentityRole("SuperAdmin"));
+
+                }
+                if (!userManager.Users.Any())
+                {
+                    var user1 = new ApplicationUser()
+                    {
+                        Email = "mariam@gmail.com",
+                        DisplayName = "mariam khafagy",
+                        PhoneNumber = "01000130621",
+                        UserName = "mariam"
+
+                    };
+                    var user2 = new ApplicationUser()
+                    {
+                        Email = "moana@gmail.com",
+                        DisplayName = "moana khafagy",
+                        PhoneNumber = "01000130621",
+                        UserName = "moana"
+
+                    };
+                    await userManager.CreateAsync(user1,"P@sswOrd");
+                    await userManager.CreateAsync(user2, "P@sswOrd");
+
+                    await userManager.AddToRoleAsync(user1, "Admin");
+                    await userManager.AddToRoleAsync(user2, "SuperAdmin");
+
+
+                }
+                await identityDbContext.SaveChangesAsync();
+
+            }
+            catch (Exception ex)
+            {
+                throw;
+            }
         }
     }
 }

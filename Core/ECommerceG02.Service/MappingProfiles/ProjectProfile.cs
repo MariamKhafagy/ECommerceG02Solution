@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
+using ECommerceG02.Domain.Models.Baskets;
 using ECommerceG02.Domain.Models.Products;
 using ECommerceG02.Shared.Dtos;
+using ECommerceG02.Shared.Dtos.BasketDto_s;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Options;
 using System;
@@ -23,6 +25,9 @@ namespace ECommerceG02.Service.MappingProfiles
             CreateMap<ProductBrand, BrandDto>();
 
             CreateMap<ProductType, TypeDto>();
+
+            CreateMap<CustomerBasket,BasketDto>().ReverseMap();
+            CreateMap<BasketItem, BasketItemDto>().ReverseMap();
             
                 
         }

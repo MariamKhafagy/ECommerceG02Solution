@@ -8,6 +8,7 @@ namespace ECommerceG02.Abstruction.IServices
 {
     public interface IServiceManager
     {
-        public IProductServices ProductServices { get; }
+        public IProductServices ProductServices { get; } //set servicew Manager
+        public IBasketService BasketServices { get; }
     }
 }

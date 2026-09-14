@@ -9,5 +9,6 @@ namespace ECommerceG02.Domain.Contracts.Seed
     public interface IDataSeeding
     {
         Task DataSeedAsync();
+        Task IdentityIntializeAsync();
     }
 }

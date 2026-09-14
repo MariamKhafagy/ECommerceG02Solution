@@ -26,7 +26,7 @@ namespace ECommerceG02.Web.Custom_MiddleWares
                     var Response = new ErrorToReturn()
                     {
                         StatudCode = StatusCodes.Status404NotFound,
-                        Message = $"End Point {context.Request.Path} Is Found",
+                        Message = $"End Point {context.Request.Path} Is Not Found",
                     };
 
                     //Return Object Json
@@ -45,7 +45,8 @@ namespace ECommerceG02.Web.Custom_MiddleWares
                 context.Response.StatusCode = ex switch
                 { 
                   NotFoundException => StatusCodes.Status404NotFound,
-                  _ => StatusCodes.Status500InternalServerError
+                  UnAuthorizedException=> StatusCodes.Status401Unauthorized,
+                    _ => StatusCodes.Status500InternalServerError
                 };
                 //Set Content Type For Response
                 context.Response.ContentType="application/json";
